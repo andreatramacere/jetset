@@ -858,7 +858,7 @@ void Build_I_nu_BLR(struct blob *pt){
 	build_log_grid( pt->BLR.spec.nu_min_DRF,  pt->BLR.spec.nu_max_DRF, pt->core.nu_seed_size, pt->BLR.spec.nu_DRF);
 	for (NU_INT = 0; NU_INT<= NU_INT_MAX; NU_INT++) {
 		//pt->BLR.spec.L_nu_DRF[NU_INT] = eval_Lnu_BLR_disk_RF(pt, pt->BLR.spec.nu_DRF[NU_INT]);
-		pt->BLR.spec.L_nu_DRF[NU_INT] = eval_Lnu_BLR_disk_RF(pt,pt->Disk.spec.L_nu_DRF[NU_INT]);
+		pt->BLR.spec.L_nu_DRF[NU_INT] = eval_Lnu_BLR_disk_RF(pt, pt->BLR.spec.nu_DRF[NU_INT]);
 	}
 	for (NU_INT = 0; NU_INT<= NU_INT_MAX; NU_INT++) {
 		pt->BLR.spec.I_nu_DRF[NU_INT] = I_nu_theta_disk_RF * pt->BLR.spec.L_nu_DRF[NU_INT];
@@ -1035,10 +1035,10 @@ double eval_I_nu_BLR_blob_RF(struct blob *pt)
 }
 
 //double eval_Lnu_BLR_disk_RF(struct blob *pt, double nu_disk_RF)
-double eval_Lnu_BLR_disk_RF(struct blob *pt, double Disk_L_nu)
+double eval_Lnu_BLR_disk_RF(struct blob *pt, double nu_disk_RF)
 {
-	return Disk_L_nu* pt->BLR.n0_BLR *SIGTH;
-	//return eval_Disk_L_nu(pt, nu_disk_RF) * pt->BLR.n0_BLR *SIGTH;
+	//return Disk_L_nu* pt->BLR.n0_BLR *SIGTH;
+	return eval_Disk_L_nu(pt, nu_disk_RF) * pt->BLR.n0_BLR *SIGTH;
 }
 
 

@@ -365,7 +365,7 @@ class EmittersFactory:
 
     def _create_super_exp(self, gamma_grid_size, log_values, normalize, skip_build, emitters_type):
 
-        n_e_super_exp  = self._emitters_class(name='super_exp',
+        n_e_super_exp  = self._emitters_class(name='superexp',
                                              spectral_type='plc',
                                              normalize=normalize,
                                              emitters_type=emitters_type,
