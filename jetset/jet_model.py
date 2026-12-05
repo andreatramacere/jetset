@@ -2779,23 +2779,27 @@ class Jet(JetBase):
             Polarization degree and corresponding ``nuFnu`` values.
         """
         Sync_kernel_initial=self._blob.core.Sync_kernel
-        self._blob.core.Sync_kernel=0
-        if sin_theta_B_prime is not None:
-            self._blob.Sync.sin_psi=sin_theta_B_prime
-            #BlazarSED.InitRadiative(self._blob,0)
-        nuF_nu=self.eval(get_model=True,nu=nu_range_obs)
-    
-        pol_nu=np.zeros(nu_range_obs.size)
-        #TODO: this will be removed when eval_Sync_polarization will follow the same pattern of synch flux
-        nu_range_pol_blob=nu_range_obs/self.get_beaming()*(1+self.parameters.z_cosm.val)
-        for ID,nu in enumerate(nu_range_pol_blob):
-            pol_nu[ID]=BlazarSED.eval_Sync_polarization(self._blob,nu)
+        sin_theta_B_prime_initial=self._blob.Sync.sin_psi
+        try:
+            self._blob.core.Sync_kernel=0
+            if sin_theta_B_prime is not None:
+                self._blob.Sync.sin_psi=sin_theta_B_prime
+                #BlazarSED.InitRadiative(self._blob,0)
+            nuF_nu=self.eval(get_model=True,nu=nu_range_obs)
         
-        m=np.logical_or(nuF_nu<=0,np.isnan(pol_nu))
-        pol_nu[m]=0
-        nuF_nu[m]=0
-
-        Sync_kernel_initial=Sync_kernel_initial
+            pol_nu=np.zeros(nu_range_obs.size)
+            #TODO: this will be removed when eval_Sync_polarization will follow the same pattern of synch flux
+            nu_range_pol_blob=nu_range_obs/self.get_beaming()*(1+self.parameters.z_cosm.val)
+            for ID,nu in enumerate(nu_range_pol_blob):
+                pol_nu[ID]=BlazarSED.eval_Sync_polarization(self._blob,nu)
+            
+            m=np.logical_or(nuF_nu<=0,np.isnan(pol_nu))
+            pol_nu[m]=0
+            nuF_nu[m]=0
+                    
+        finally:
+            self._blob.core.Sync_kernel=Sync_kernel_initial
+            self._blob.Sync.sin_psi=sin_theta_B_prime_initial
         return pol_nu,nuF_nu
     
     def eval_synch_pol_blob(self,nu_range_blob,sin_theta_B_prime=None):

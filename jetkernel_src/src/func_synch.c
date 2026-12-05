@@ -313,7 +313,7 @@ double eval_Sync_polarization(struct blob * f, double nu_sync){
     //p_num=P_ort-P_parallel=> integral [F(x) + G(X)] - integral [F(X) - G(X)] =  2*integral [G(X)]
     //p_den=P_ort+P_parallel=> integral [F(x) + G(X)] + integral [F(X) - G(X)] =  2*integral [F(X)]
     //pol=integral [G(X)]/integral [F(X)]
-  
+        Sync_kernel_orig = f->core.Sync_kernel;
         pf_fint=&F_int_fix_parallel;
         p_num=integrale_Sync(pf_fint, f,  nu_sync);
         pf_fint=&F_int_fix;
