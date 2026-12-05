@@ -724,7 +724,9 @@ void InitRadiative(struct blob *pt_base,unsigned int update_EC){
     pt_base->Sync.C1_Sync_K_AVE= 4*pi*pow(3, 0.5) * pow(q_esu, 2.0)*pt_base->Sync.nu_B/(vluce_cm) * one_by_four_pi;
     pt_base->Sync.C2_Sync_K_AVE=1.0/(3*pt_base->Sync.nu_B);
 
-    pt_base->Sync.C3_Sync_K53 = -1.0 * pow(3, 0.5) * pow(q_esu, 3.0) / (8 * pi * MEC2 * me_g);
+    pt_base->Sync.C3_Sync_K53 = -1.0 * pow(3, 0.5) * pow(q_esu, 3.0) * pt_base->Sync.sin_psi / (8 * pi * MEC2 * me_g);
+    // The averaged kernel has twice the perpendicular K53 normalization.
+    pt_base->Sync.C3_Sync_K_AVE = -1.0 * pow(3, 0.5) * pow(q_esu, 3.0) / (4 * pi * MEC2 * me_g);
 
     pt_base->Sync.COST_Sync_COOLING = SIGTH * vluce_cm/MEC2;
 

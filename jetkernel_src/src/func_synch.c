@@ -369,11 +369,12 @@ double eval_Sync_polarization(struct blob * f, double nu_sync){
 // Synch self abs alfa_nu_Sync
 //=========================================================================================
 double alfa_nu_Sync(struct blob * f, double nu_sync){
-    double a;
+    double a, C3;
     double (*pf_fint1) (struct blob * , unsigned int ID, double nu_sync);
     pf_fint1=&Sync_self_abs_int;
     a=integrale_Sync(pf_fint1, f,nu_sync);
-    return a*f->Sync.C3_Sync_K53*(f->core.B)/(nu_sync*nu_sync);
+    C3 = (f->core.Sync_kernel == 0) ? f->Sync.C3_Sync_K53 : f->Sync.C3_Sync_K_AVE;
+    return a*C3*(f->core.B)/(nu_sync*nu_sync);
 }
 //=========================================================================================
 

@@ -340,7 +340,7 @@ struct emitters {
 struct rad_sync {
     //--- CONST
     double C1_Sync_K53, C2_Sync_K53, C3_Sync_K53;
-    double C1_Sync_K_AVE, C2_Sync_K_AVE;
+    double C1_Sync_K_AVE, C2_Sync_K_AVE, C3_Sync_K_AVE;
     double COST_Sync_COOLING;
 
     double sin_psi; /*pitch/viewing angle*/
