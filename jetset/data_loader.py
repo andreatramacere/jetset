@@ -19,7 +19,8 @@ from .utils import *
 from .cosmo_tools import Cosmo
 from .frame_converter import convert_nu_to_src, convert_nuFnu_to_nuLnu_src
 
-cds.enable()
+# Parse "MJD" (T_start, T_stop) without replacing the default unit registry
+u.add_enabled_units(cds.MJD)
 
 __all__=['get_data_set_msk','get_freq_range_msk','lin_to_log','log_to_lin','ObsData','Data']
 

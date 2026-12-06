@@ -10,6 +10,18 @@ class TestData(TestBase):
         load_data_tool(plot=plot,sed_number=sed_number)
     
 
+    def test_data_loader_keeps_default_units(self,plot=False):
+        from astropy import units as u
+        from astropy.units import cds
+        from jetset.data_loader import Data
+        from jetset.test_data_helper import test_SEDs
+
+        data = Data.from_file([s for s in test_SEDs if 'Mrk501_EBL_ABS' in s][0])
+        assert data.table['T_start'].unit == cds.MJD
+        # loading data must not replace astropy's default unit registry
+        assert u.Unit('Fr') == u.Fr
+        assert u.Unit('G') == u.G
+
     def test_data_from_numpy(self,plot=False):
         pass
 
