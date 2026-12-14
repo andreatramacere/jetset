@@ -101,6 +101,16 @@ Download the code
 
 To install from source a C compiler is also necessary, plus the SWIG wrapper generator (the latter will be installed by dependencies).
 
+To check the isolated wheel build using binary build dependencies, activate a
+CPython 3.15 virtual environment and run this command from the source directory.
+
+.. code-block:: bash
+
+    python -m pip wheel --only-binary=:all: --no-deps .
+
+The build uses SWIG and the CPython headers. NumPy and the other runtime
+dependencies are resolved when the wheel is installed.
+
 - Typically, you will clone the repo (and checkout a specific branch if needed).  In case you want access a specific release/tag e.g. : https://github.com/andreatramacere/jetset/archive/refs/tags/stable.tar.gz
 
 - Uncompress the  archive:  `jetset-stable.tar.gz`
